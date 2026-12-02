@@ -19,6 +19,7 @@ import tacos.security.SecurityConfig;
 
 import tacos.data.IngredientRepository;
 import tacos.data.OrderRepository;
+import tacos.web.OrderProps;
 
 @WebMvcTest
 @Import(SecurityConfig.class)
@@ -36,6 +37,9 @@ public class HomeControllerTest {
   @MockitoBean
   private OrderRepository orderRepository;
 
+  @MockitoBean
+  private OrderProps orderProps;
+  
   @Test
   public void testHomePage() throws Exception {
     mockMvc.perform(get("/"))

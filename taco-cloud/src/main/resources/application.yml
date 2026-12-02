@@ -2,3 +2,21 @@ spring:
   datasource:
     generate-unique-name: false
     name: tacocloud
+
+logging:
+  level:
+    tacos: DEBUG
+
+taco:
+  orders:
+    pageSize: 10
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    tacos: WARN

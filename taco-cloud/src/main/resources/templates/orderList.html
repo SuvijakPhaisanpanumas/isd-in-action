@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Taco Cloud</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+</head>
+
+<body>
+    <h1>Your orders</h1>
+
+    <form method="POST" th:action="@{/logout}" id="logoutForm">
+        <input type="submit" value="Logout" />
+    </form>
+
+    <ul>
+        <li th:each="order : ${orders}">
+            <span th:text="${order.placedAt}">DATE</span> -
+            <span th:text="${order.deliveryName}">NAME</span>
+            <ul>
+                <li th:each="taco : ${order.tacos}">
+                    <span th:text="${taco.name}">TACO</span> :
+                    <span th:each="ingredient : ${taco.ingredients}">
+                        <span th:text="${ingredient.name}">INGREDIENT</span>,
+                    </span>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <a th:href="@{/design}">Design another taco</a>
+</body>
+
+</html>
