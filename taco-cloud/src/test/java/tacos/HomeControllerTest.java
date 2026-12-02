@@ -11,11 +11,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import tacos.data.IngredientRepository;
+import tacos.data.UserRepository;
+import tacos.security.SecurityConfig;
 
 import tacos.data.IngredientRepository;
 import tacos.data.OrderRepository;
 
 @WebMvcTest
+@Import(SecurityConfig.class)
 public class HomeControllerTest {
 
   @Autowired
@@ -23,6 +29,9 @@ public class HomeControllerTest {
   
   @MockitoBean
   private IngredientRepository ingredientRepository;
+
+  @MockitoBean
+  private UserRepository userRepository;
 
   @MockitoBean
   private OrderRepository orderRepository;

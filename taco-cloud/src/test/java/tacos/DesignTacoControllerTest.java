@@ -6,6 +6,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import tacos.data.UserRepository;
 
 import java.util.Arrays;
 import java.util.List;
@@ -25,9 +29,10 @@ import tacos.data.OrderRepository;
 import tacos.web.DesignTacoController;
 
 @WebMvcTest(DesignTacoController.class)
+@WithMockUser(username = "testuser", roles = "USER")
 public class DesignTacoControllerTest {
 
-  @Autowired
+  @Autowired  
   private MockMvc mockMvc;
 
   private List<Ingredient> ingredients;
@@ -39,6 +44,9 @@ public class DesignTacoControllerTest {
 
   @MockitoBean
   private OrderRepository orderRepository;
+
+  @MockitoBean
+  private UserRepository userRepo;
 
   @BeforeEach
   public void setup() {

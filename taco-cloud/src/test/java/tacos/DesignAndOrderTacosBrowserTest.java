@@ -43,6 +43,7 @@ public class DesignAndOrderTacosBrowserTest {
   public void testDesignATacoPage_HappyPath() throws Exception {
     browser.get(homePageUrl());
     clickDesignATaco();
+    registerAndLogin("testuser1", "password");
     assertDesignPageElements();
     buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
     clickBuildAnotherTaco();
@@ -50,33 +51,70 @@ public class DesignAndOrderTacosBrowserTest {
     proceedToCheckoutFromCart();
     fillInAndSubmitOrderForm();
     assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+    logout();
   }
 
   @Test
   public void testDesignATacoPage_EmptyOrderInfo() throws Exception {
     browser.get(homePageUrl());
     clickDesignATaco();
+    registerAndLogin("testuser2", "password");
     assertDesignPageElements();
     buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
     submitEmptyOrderForm();
     fillInAndSubmitOrderForm();
     assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+    logout();
   }
 
   @Test
   public void testDesignATacoPage_InvalidOrderInfo() throws Exception {
     browser.get(homePageUrl());
     clickDesignATaco();
+    registerAndLogin("testuser3", "password");
     assertDesignPageElements();
     buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
     submitInvalidOrderForm();
     fillInAndSubmitOrderForm();
     assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+    logout();
   }
 
   //
   // Browser test action methods
   //
+  private void registerAndLogin(String username, String password) {
+    assertThat(browser.getCurrentUrl()).isEqualTo(loginPageUrl());
+    browser.findElement(By.cssSelector("a[href='/register']")).click();
+    assertThat(browser.getCurrentUrl()).isEqualTo(registerPageUrl());
+
+    fillField("input[name='username']", username);
+    fillField("input[name='password']", password);
+    fillField("input[name='confirm']", password);
+    fillField("input[name='fullname']", "Test User");
+    fillField("input[name='street']", "123 Taco Street");
+    fillField("input[name='city']", "Bangkok");
+    fillField("input[name='state']", "BK");
+    fillField("input[name='zip']", "10110");
+    fillField("input[name='phone']", "0812345678");
+    browser.findElement(By.cssSelector("form")).submit();
+
+    assertThat(browser.getCurrentUrl()).isEqualTo(loginPageUrl());
+    fillField("input[name='username']", username);
+    fillField("input[name='password']", password);
+    browser.findElement(By.cssSelector("form")).submit();
+
+    assertThat(browser.getCurrentUrl()).isEqualTo(designPageUrl());
+  }
+
+  private void logout() {
+    browser.findElement(By.cssSelector("form#logoutForm")).submit();
+    assertThat(browser.getCurrentUrl()).satisfiesAnyOf(
+        url -> assertThat(url).isEqualTo(homePageUrl()),
+        url -> assertThat(url).startsWith(loginPageUrl())
+    );
+  }
+
   private void buildAndSubmitATaco(String name, String... ingredients) {
     assertDesignPageElements();
 
@@ -84,7 +122,7 @@ public class DesignAndOrderTacosBrowserTest {
       browser.findElement(By.cssSelector("input[value='" + ingredient + "']")).click();
     }
     browser.findElement(By.cssSelector("input#name")).sendKeys(name);
-    browser.findElement(By.cssSelector("form")).submit();
+    browser.findElement(By.cssSelector("form#tacoForm")).submit();
   }
 
   private void assertDesignPageElements() {
@@ -146,12 +184,17 @@ public class DesignAndOrderTacosBrowserTest {
     fillField("input#ccNumber", "4111111111111111");
     fillField("input#ccExpiration", "10/24");
     fillField("input#ccCVV", "123");
-    browser.findElement(By.cssSelector("form")).submit();
+    browser.findElement(By.cssSelector("form:not(#logoutForm)")).submit();
   }
 
   private void submitEmptyOrderForm() {
     proceedToCheckoutFromCart();
-    browser.findElement(By.cssSelector("form")).submit();
+    fillField("input#deliveryName", "");
+    fillField("input#deliveryStreet", "");
+    fillField("input#deliveryCity", "");
+    fillField("input#deliveryState", "");
+    fillField("input#deliveryZip", "");
+    browser.findElement(By.cssSelector("form:not(#logoutForm)")).submit();
 
     assertThat(browser.getCurrentUrl()).isEqualTo(orderDetailsPageUrl());
 
@@ -187,7 +230,7 @@ public class DesignAndOrderTacosBrowserTest {
     fillField("input#ccNumber", "1234432112344322");
     fillField("input#ccExpiration", "14/91");
     fillField("input#ccCVV", "1234");
-    browser.findElement(By.cssSelector("form")).submit();
+    browser.findElement(By.cssSelector("form:not(#logoutForm)")).submit();
 
     assertThat(browser.getCurrentUrl()).isEqualTo(orderDetailsPageUrl());
 
@@ -238,6 +281,14 @@ public class DesignAndOrderTacosBrowserTest {
 
   private String homePageUrl() {
     return "http://localhost:" + port + "/";
+  }
+
+  private String loginPageUrl() {
+    return homePageUrl() + "login";
+  }
+
+  private String registerPageUrl() {
+    return homePageUrl() + "register";
   }
 
   private String cartPageUrl() {
