@@ -66,21 +66,9 @@ public class TacoOrder implements Serializable {
   @OneToMany(cascade = CascadeType.ALL)
   private List<Taco> tacos = new ArrayList<>();
 
-  @ManyToOne
-  private User user;
-  
   public void addTaco(Taco taco) {
     this.tacos.add(taco);
   }
-<<<<<<< HEAD
-  public BigDecimal getTotalPrice() {
-    BigDecimal total = BigDecimal.ZERO;
-    for (Taco taco : tacos) {
-        total = total.add(taco.getPrice());
-    }
-    return total;
-  }
-=======
 
   public BigDecimal getTotalPrice() {
     BigDecimal total = BigDecimal.ZERO;
@@ -95,5 +83,4 @@ public class TacoOrder implements Serializable {
     this.tacos.remove(index);
   }
 }
->>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 }
