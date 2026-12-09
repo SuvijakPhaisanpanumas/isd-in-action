@@ -3,12 +3,19 @@ package tacos.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+<<<<<<< HEAD
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+=======
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+<<<<<<< HEAD
+=======
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 
 import tacos.User;
 import tacos.data.UserRepository;
@@ -36,6 +43,7 @@ public class SecurityConfig {
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     return http
+<<<<<<< HEAD
       .authorizeHttpRequests(auth -> auth
         .requestMatchers("/design", "/cart/**", "/orders/**").hasRole("USER")
         .requestMatchers("/", "/**").permitAll()
@@ -56,4 +64,25 @@ public class SecurityConfig {
       .build();
   }
 
+=======
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/design", "/cart/**", "/orders/**").hasRole("USER")
+            .anyRequest().permitAll()
+        )
+        .formLogin(form -> form
+            .loginPage("/login")
+            .defaultSuccessUrl("/design", true)
+        )
+        .logout(logout -> logout
+            .logoutSuccessUrl("/")
+        )
+        .csrf(csrf -> csrf
+            .ignoringRequestMatchers("/h2-console/**")
+        )
+        .headers(headers -> headers
+            .frameOptions(frame -> frame.sameOrigin())
+        )
+        .build();
+  }
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 }

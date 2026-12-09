@@ -11,9 +11,15 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tacos.data.UserRepository;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.math.BigDecimal;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,8 +33,14 @@ import tacos.Ingredient.Type;
 import tacos.data.IngredientRepository;
 import tacos.data.OrderRepository;
 import tacos.web.DesignTacoController;
+import tacos.data.UserRepository;
+import tacos.security.SecurityConfig;
 
 @WebMvcTest(DesignTacoController.class)
+<<<<<<< HEAD
+=======
+@Import(SecurityConfig.class)
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 @WithMockUser(username = "testuser", roles = "USER")
 public class DesignTacoControllerTest {
 
@@ -46,45 +58,50 @@ public class DesignTacoControllerTest {
   private OrderRepository orderRepository;
 
   @MockitoBean
+<<<<<<< HEAD
   private UserRepository userRepo;
+=======
+  private UserRepository userRepository;
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 
   @BeforeEach
   public void setup() {
     ingredients = Arrays.asList(
-      new Ingredient("FLTO", "Flour Tortilla", Type.WRAP),
-      new Ingredient("COTO", "Corn Tortilla", Type.WRAP),
-      new Ingredient("GRBF", "Ground Beef", Type.PROTEIN),
-      new Ingredient("CARN", "Carnitas", Type.PROTEIN),
-      new Ingredient("TMTO", "Diced Tomatoes", Type.VEGGIES),
-      new Ingredient("LETC", "Lettuce", Type.VEGGIES),
-      new Ingredient("CHED", "Cheddar", Type.CHEESE),
-      new Ingredient("JACK", "Monterrey Jack", Type.CHEESE),
-      new Ingredient("SLSA", "Salsa", Type.SAUCE),
-      new Ingredient("SRCR", "Sour Cream", Type.SAUCE)
+      new Ingredient("FLTO", "Flour Tortilla", Type.WRAP, BigDecimal.valueOf(0.50)),
+      new Ingredient("COTO", "Corn Tortilla", Type.WRAP, BigDecimal.valueOf(0.50)),
+      new Ingredient("GRBF", "Ground Beef", Type.PROTEIN, BigDecimal.valueOf(1.50)),
+      new Ingredient("CARN", "Carnitas", Type.PROTEIN, BigDecimal.valueOf(1.50)),
+      new Ingredient("TMTO", "Diced Tomatoes", Type.VEGGIES, BigDecimal.valueOf(0.25)),
+      new Ingredient("LETC", "Lettuce", Type.VEGGIES, BigDecimal.valueOf(0.25)),
+      new Ingredient("CHED", "Cheddar", Type.CHEESE, BigDecimal.valueOf(0.75)),
+      new Ingredient("JACK", "Monterrey Jack", Type.CHEESE, BigDecimal.valueOf(0.75)),
+      new Ingredient("SLSA", "Salsa", Type.SAUCE, BigDecimal.valueOf(0.25)),
+      new Ingredient("SRCR", "Sour Cream", Type.SAUCE, BigDecimal.valueOf(0.25))
     );
 
     when(ingredientRepository.findAll())
         .thenReturn(ingredients);
 
-    when(ingredientRepository.findById("FLTO")).thenReturn(Optional.of(new Ingredient("FLTO", "Flour Tortilla", Type.WRAP)));
-    when(ingredientRepository.findById("GRBF")).thenReturn(Optional.of(new Ingredient("GRBF", "Ground Beef", Type.PROTEIN)));
-    when(ingredientRepository.findById("CHED")).thenReturn(Optional.of(new Ingredient("CHED", "Cheddar", Type.CHEESE)));
+    when(ingredientRepository.findById("FLTO")).thenReturn(Optional.of(new Ingredient("FLTO", "Flour Tortilla", Type.WRAP, BigDecimal.valueOf(0.50))));
+    when(ingredientRepository.findById("GRBF")).thenReturn(Optional.of(new Ingredient("GRBF", "Ground Beef", Type.PROTEIN, BigDecimal.valueOf(1.50))));
+    when(ingredientRepository.findById("CHED")).thenReturn(Optional.of(new Ingredient("CHED", "Cheddar", Type.CHEESE, BigDecimal.valueOf(0.75))));
     
     design = new Taco();
     design.setName("Test Taco");
 
     design.setIngredients(
         Arrays.asList(
-            new Ingredient("FLTO", "Flour Tortilla", Type.WRAP),
-            new Ingredient("GRBF", "Ground Beef", Type.PROTEIN),
-            new Ingredient("CHED", "Cheddar", Type.CHEESE)
+            new Ingredient("FLTO", "Flour Tortilla", Type.WRAP, BigDecimal.valueOf(0.50)),
+            new Ingredient("GRBF", "Ground Beef", Type.PROTEIN, BigDecimal.valueOf(1.50)),
+            new Ingredient("CHED", "Cheddar", Type.CHEESE, BigDecimal.valueOf(0.75))
           )
         );
   }
 
   @Test
   public void testShowDesignForm() throws Exception {
-    mockMvc.perform(get("/design"))
+    mockMvc.perform(get("/design")
+        .with(user("testuser").roles("USER")))
         .andExpect(status().isOk())
         .andExpect(view().name("design"))
         .andExpect(model().attribute("wrap", ingredients.subList(0, 2)))
@@ -97,7 +114,9 @@ public class DesignTacoControllerTest {
   @Test
   public void processTaco() throws Exception {
     mockMvc.perform(post("/design")
+        .with(user("testuser").roles("USER"))
         .content("name=Test+Taco&ingredients=FLTO,GRBF,CHED")
+        .with(csrf())
         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
         .andExpect(status().is3xxRedirection())
         .andExpect(header().stringValues("Location", "/cart"));

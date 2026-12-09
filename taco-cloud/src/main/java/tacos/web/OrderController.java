@@ -3,11 +3,16 @@ package tacos.web;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 
+<<<<<<< HEAD
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+=======
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -67,17 +72,29 @@ public class OrderController {
     return "orderForm";
   }
 
+<<<<<<< HEAD
   @PostMapping
   public String processOrder(@Valid TacoOrder order, Errors errors,
       SessionStatus sessionStatus,
       @AuthenticationPrincipal User user) {
 
+=======
+@PostMapping
+  public String processOrder(@Valid TacoOrder order, Errors errors,
+      SessionStatus sessionStatus,
+      @AuthenticationPrincipal User user) {
+      
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
     if (errors.hasErrors()) {
       return "orderForm";
     }
 
     order.setUser(user);
     orderRepo.save(order);
+<<<<<<< HEAD
+=======
+
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
     log.debug("Order submitted: {}", order);
     sessionStatus.setComplete();
 

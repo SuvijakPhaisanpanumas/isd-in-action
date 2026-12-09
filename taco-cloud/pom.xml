@@ -115,6 +115,11 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-validation</artifactId>
     </dependency>
+<<<<<<< HEAD
+=======
+
+    <!-- tag::springSecurity[] -->
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-security</artifactId>
@@ -124,6 +129,10 @@
       <artifactId>spring-security-test</artifactId>
       <scope>test</scope>
     </dependency>
+<<<<<<< HEAD
+=======
+    <!-- end::springSecurity[] -->
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
   </dependencies>
 
   <build>

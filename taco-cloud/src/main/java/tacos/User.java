@@ -46,6 +46,7 @@ public class User implements UserDetails {
   }
 
   @Override
+<<<<<<< HEAD
   public boolean isAccountNonExpired() {
     return true;
   }
@@ -65,4 +66,16 @@ public class User implements UserDetails {
     return true;
   }
 
+=======
+  public boolean isAccountNonExpired() { return true; }
+
+  @Override
+  public boolean isAccountNonLocked() { return true; }
+
+  @Override
+  public boolean isCredentialsNonExpired() { return true; }
+
+  @Override
+  public boolean isEnabled() { return true; }
+>>>>>>> 94e30ba0403af0ee104f951c7bfd8731a85ee655
 }
