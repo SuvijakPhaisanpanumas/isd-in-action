@@ -79,6 +79,13 @@ public class DevelopmentConfig {
               flourTortilla, cornTortilla, tomatoes,
               lettuce, salsa));
       tacoRepo.save(taco3);
+
+        Taco taco4 = new Taco();
+        taco4.setName("Veggie Delight");
+        taco4.setIngredients(Arrays.asList(
+                flourTortilla, cornTortilla, tomatoes,
+                lettuce, salsa));
+        tacoRepo.save(taco4);
     };
   }
   

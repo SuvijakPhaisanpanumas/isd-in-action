@@ -1,0 +1,17 @@
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\data\IngredientRepository.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\data\OrderRepository.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\data\UserRepository.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\Ingredient.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\security\RegistrationController.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\security\RegistrationForm.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\security\SecurityConfig.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\Taco.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\TacoCloudApplication.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\TacoOrder.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\User.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\CartController.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\DesignTacoController.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\IngredientByIdConverter.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\OrderController.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\OrderProps.java
+D:\Projects\Full Cycle\isd-in-action\taco-cloud\src\main\java\tacos\web\WebConfig.java

@@ -6,6 +6,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,7 @@ import tacos.Taco;
 import tacos.data.TacoRepository;
 
 @RestController
-@RequestMapping(path="/api/tacos",                      // <1>
+@RequestMapping(path={"/api/tacos", "/api/mytaco"},     // <1>
                 produces="application/json")
 @CrossOrigin(origins="http://tacocloud:8080")        // <2>
 public class TacoController {
@@ -44,6 +45,12 @@ public class TacoController {
   @GetMapping("/{id}")
   public Optional<Taco> tacoById(@PathVariable("id") Long id) {
     return tacoRepo.findById(id);
+  }
+
+  @DeleteMapping("/{id}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deleteTaco(@PathVariable("id") Long id) {
+    tacoRepo.deleteById(id);
   }
 
   /*
